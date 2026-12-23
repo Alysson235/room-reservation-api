@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: roomapi
+
+  config:
+    import: optional:file:.env[.properties]
+
+  datasource:
+    url: jdbc:postgresql://localhost:${KEY_POSTGRES_PORT}/${KEY_POSTGRES_DB}
+    username: ${KEY_POSTGRES_USER}
+    password: ${KEY_POSTGRES_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false
+
+server:
+  port: 8080
